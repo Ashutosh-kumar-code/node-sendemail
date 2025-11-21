@@ -15,22 +15,34 @@ router.post("/", async (req, res) => {
 
     //  Setup Nodemailer
     const transporter = nodemailer.createTransport({
-      host: "smtp.gmail.com",
+  host: "smtp.gmail.com",
   port: 465,
-  secure: true, 
-      auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASS,
-      },
-    });
+  secure: true,
+  auth: {
+    user: process.env.EMAIL_USER,
+    pass: process.env.EMAIL_PASS,
+  },
+  tls: {
+    rejectUnauthorized: false,
+  },
+  connectionTimeout: 5000,
+});
+
+  //   const transporter = nodemailer.createTransport({
+  //     host: "smtp.gmail.com",
+  // port: 465,
+  // secure: true, 
+  //     auth: {
+  //       user: process.env.EMAIL_USER,
+  //       pass: process.env.EMAIL_PASS,
+  //     },
+  //   });
 
     // 3️⃣ Send email to 5 people
     const mailOptions = {
       from: process.env.EMAIL_USER,
       to: [
-        "ak0827kumar@gmail.com",
-      
-      ],
+        "ak0827kumar@gmail.com"],
       subject: "New Form Submission",
       text: `Name: ${name}\nEmail: ${email}\nMessage: ${message}`,
     };
