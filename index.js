@@ -24,7 +24,7 @@ app.use(express.json());
 app.use("/api/form", formRoutes);
 
 // MongoDB connection
-mongoose.connect(process.env.MONGO_URI)
+mongoose.connect("mongodb+srv://ashu9908kumar_db_user:f5cjlLula2bf9vMM@cluster0.bjiqjpz.mongodb.net/?appName=Cluster0")
   .then(() => console.log("✅ MongoDB connected"))
   .catch((err) => console.error("❌ MongoDB connection failed:", err));
 
